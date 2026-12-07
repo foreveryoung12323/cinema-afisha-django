@@ -1,0 +1,43 @@
+{% extends "afisha/base.html" %}
+{% load afisha_extras %}
+
+{% block title %}{{ page_title }} — Cinema{% endblock %}
+
+{% block content %}
+    <h1>{{ heading }}</h1>
+    <p>Показано: <strong>{{ films|length|ukr_plural:"фільм,фільми,фільмів" }}</strong></p>
+
+    <h2>Жанры</h2>
+    <ul>
+        {% for slug, title in genres.items %}
+            <li><a href="{% url 'afisha:films_by_genre' slug %}">{{ title }}</a></li>
+        {% endfor %}
+    </ul>
+
+    <h2>Фильмы</h2>
+    {% for film in films %}
+        {% include "afisha/_film_card.html" %}
+    {% empty %}
+        <p class="empty-msg">В этой категории фильмов пока нет.</p>
+    {% endfor %}
+
+    {% if is_paginated %}
+        <p>
+            {% if has_prev %}
+                {% if prev_page == 1 %}
+                    <a href="{% url 'afisha:films_by_genre' active_genre %}">← Назад</a>
+                {% else %}
+                    <a href="{% url 'afisha:films_by_genre_page' active_genre prev_page %}">← Назад</a>
+                {% endif %}
+            {% endif %}
+
+            {% if has_next %}
+                <a href="{% url 'afisha:films_by_genre_page' active_genre next_page %}">Вперед →</a>
+            {% endif %}
+        </p>
+    {% endif %}
+
+    {% if active_genre %}
+        <p><a href="{% url 'afisha:films_list' %}">← Ко всем фильмам</a></p>
+    {% endif %}
+{% endblock %}

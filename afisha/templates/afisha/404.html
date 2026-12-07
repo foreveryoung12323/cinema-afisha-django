@@ -1,0 +1,11 @@
+{% extends "afisha/base.html" %}
+
+{% block title %}404 — Страница не найдена{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>404 — Страница не найдена</h1>
+        <p>Извините, страница <code>{{ request_path }}</code> не существует.</p>
+        <p><a class="btn" href="{% url 'afisha:home' %}">На главную</a></p>
+    </div>
+{% endblock %}

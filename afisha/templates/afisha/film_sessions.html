@@ -1,0 +1,28 @@
+{% extends "afisha/base.html" %}
+{% load afisha_extras %}
+
+{% block title %}Сеансы: {{ film.title }} — Cinema{% endblock %}
+
+{% block content %}
+    <h1>Сеансы для фильма: {{ film.title }}</h1>
+    <p>Доступно: <strong>{{ sessions|length|ukr_plural:"сеанс,сеанси,сеансів" }}</strong></p>
+
+    {% if sessions %}
+        <ul>
+            {% for session in sessions %}
+                <li style="margin-bottom: 8px;">
+                    {{ session.time }} — {{ session.hall }} — <strong>{{ session.price|uah }}</strong>
+                    <a class="btn" href="{% url 'afisha:book_ticket' session.id %}">Забронировать</a>
+                    <form method="post" action="{% url 'afisha:cart_add' session.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button class="btn" type="submit">В кошик</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty-msg">Квитків немає.</p>
+    {% endif %}
+
+    <p><a href="{% url 'afisha:film_detail' film.id %}">← Назад к фильму</a></p>
+{% endblock %}

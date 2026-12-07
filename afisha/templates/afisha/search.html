@@ -1,0 +1,50 @@
+{% extends "afisha/base.html" %}
+{% load afisha_extras %}
+
+{% block title %}Поиск сеансов — Cinema{% endblock %}
+
+{% block content %}
+    <h1>Результаты поиска{% if query %}: {{ query }}{% endif %}</h1>
+
+    <form method="get" action="{% url 'afisha:search' %}" class="card">
+        <p>
+            <label for="q">Название фильма:</label>
+            <input type="text" id="q" name="q" value="{{ query }}">
+        </p>
+        <p>
+            Жанры:
+            {% for slug, title in genres.items %}
+                <label style="margin-right: 10px;">
+                    <input type="checkbox" name="genre" value="{{ slug }}" {% if slug in selected_genres %}checked{% endif %}>
+                    {{ title }}
+                </label>
+            {% endfor %}
+        </p>
+        <p>
+            <label for="max_price">Макс. цена (грн):</label>
+            <input type="number" id="max_price" name="max_price" min="1" value="{{ max_price_raw }}">
+        </p>
+        <button class="btn" type="submit">Найти</button>
+    </form>
+
+    <p>
+        Жанры: {% if selected_genres %}{{ selected_genres|join:", " }}{% else %}все{% endif %} |
+        Макс. цена: {{ max_price_raw|default:"не задана" }} |
+        Найдено: <strong>{{ results|length|ukr_plural:"сеанс,сеанси,сеансів" }}</strong>
+    </p>
+
+    <ul>
+        {% for item in results %}
+            <li>
+                <a href="{% url 'afisha:film_detail' item.film.id %}">{{ item.film.title }}</a>
+                [{{ item.film.genre_title }}] — {{ item.session.time }} ({{ item.session.hall }}),
+                <strong>{{ item.session.price|uah }}</strong> —
+                <a href="{% url 'afisha:book_ticket' item.session.id %}">Забронировать</a>
+            </li>
+        {% empty %}
+            <li>Ничего не найдено</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{% url 'afisha:films_list' %}">← К списку фильмов</a></p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "afisha/base.html" %}
+{% load afisha_extras %}
+
+{% block title %}Про кінотеатр — Cinema{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>Про кінотеатр «{{ cinema_name }}»</h1>
+        <p>Адреса: {{ address }}</p>
+        <p>Кількість залів: {{ halls_count }}</p>
+        <p>У розкладі: {{ total_sessions|ukr_plural:"сеанс,сеанси,сеансів" }}</p>
+    </div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "afisha/base.html" %}
+{% load afisha_extras %}
+
+{% block title %}Бронирование: {{ film.title }} — Cinema{% endblock %}
+
+{% block content %}
+    <h1>Бронирование билета на фильм: {{ film.title }}</h1>
+    <p>Сеанс: {{ session.time }} — {{ session.hall }} — <strong>{{ session.price|uah }}</strong></p>
+
+    <form method="post" action="{% url 'afisha:book_ticket' session.id %}" class="card">
+        {% csrf_token %}
+        <label for="name">Ваше имя:</label>
+        <input type="text" id="name" name="name" required>
+        <button class="btn" type="submit">Забронировать</button>
+    </form>
+
+    <p><a href="{% url 'afisha:film_detail' film.id %}">← Назад к фильму</a></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "afisha/base.html" %}
+
+{% block title %}Бронирование подтверждено — Cinema{% endblock %}
+
+{% block content %}
+    <h1>Бронирование подтверждено!</h1>
+    <p>Зритель: <strong>{{ guest_name }}</strong>, номер сеанса: <strong>#{{ session_id }}</strong>.</p>
+    <p><a class="btn" href="{% url 'afisha:films_list' %}">Вернуться к списку фильмов</a></p>
+{% endblock %}

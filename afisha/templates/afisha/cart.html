@@ -1,0 +1,43 @@
+{% extends "afisha/base.html" %}
+{% load afisha_extras %}
+
+{% block title %}Кошик квитків — Cinema{% endblock %}
+
+{% block content %}
+    <h1>Кошик квитків</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Фільм</th>
+                <th>Сеанс</th>
+                <th>Ціна</th>
+                <th>Кількість</th>
+                <th>Сума</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+                <tr>
+                    <td>{{ item.film.title }}</td>
+                    <td>{{ item.session.time }} ({{ item.session.hall }})</td>
+                    <td>{{ item.session.price|uah }}</td>
+                    <td>{{ item.qty }}</td>
+                    <td><strong>{{ item.subtotal|uah }}</strong></td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-msg">Ваш кошик порожній.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if cart_items %}
+        <h3>Загальна сума: {{ total_sum|uah }}</h3>
+        <form method="post" action="{% url 'afisha:cart_clear' %}">
+            {% csrf_token %}
+            <button class="btn" type="submit">Очистити кошик</button>
+        </form>
+    {% endif %}
+{% endblock %}

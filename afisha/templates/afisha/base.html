@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Cinema{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'afisha/css/cinema.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'afisha:home' %}">Главная</a>
+        <a href="{% url 'afisha:films_list' %}">Афиша</a>
+        <a href="{% url 'afisha:search' %}">Поиск</a>
+        <a href="{% url 'afisha:cart' %}">Кошик квитків</a>
+        <a href="{% url 'afisha:about' %}">Про кінотеатр</a>
+        <a href="{% url 'afisha:rules' %}">Правила відвідування</a>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

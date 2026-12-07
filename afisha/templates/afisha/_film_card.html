@@ -1,0 +1,6 @@
+<div class="card">
+    <h3><a href="{% url 'afisha:film_detail' film.id %}">{{ film.title }}</a> ({{ film.year }})</h3>
+    <p>Жанр: {{ film.genre_title }}</p>
+    <p>{{ film.description }}</p>
+    <a class="btn" href="{% url 'afisha:film_sessions' film.id %}">Сеансы</a>
+</div>

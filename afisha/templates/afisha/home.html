@@ -1,0 +1,11 @@
+{% extends "afisha/base.html" %}
+{% load afisha_extras %}
+
+{% block title %}Главная — Кинотеатр Cinema{% endblock %}
+
+{% block content %}
+    <h1>Добро пожаловать в кинотеатр!</h1>
+    <p>Сейчас в прокате: <strong>{{ films_count|ukr_plural:"фільм,фільми,фільмів" }}</strong> и <strong>{{ sessions_count|ukr_plural:"сеанс,сеанси,сеансів" }}</strong>.</p>
+    <p><a class="btn" href="{% url 'afisha:films_list' %}">Список фильмов</a></p>
+    <p><a class="btn" href="{% url 'afisha:search' %}">Поиск фильмов и сеансов</a></p>
+{% endblock %}
